@@ -1,44 +1,38 @@
-# Fline.Cloud - Sales Management Portal
+# Teamflow Dynamic Workflows
 
-Moderne Vertriebsmanagement-Lösung mit rollenbasierten Dashboards, Verkaufsstatistiken und Urlaubsverwaltung.
+OpenCode plugin for bounded JSON-defined multi-agent workflows.
 
-## Features
+## Contents
 
-- **Rollenbasierte Dashboards**: HR, WMF, Teamleiter und Agent-Ansichten
-- **Zeiterfassung**: Start/Stop mit Pausenverwaltung
-- **Schichtplanung**: Wochenpläne und Vorlagen
-- **Urlaubsverwaltung**: Anträge und Genehmigungen
-- **Verkaufsstatistiken**: Echtzeit-Analytics und Rankings
-- **Forecast**: Personalbedarfsplanung
+- `src/` - TypeScript plugin source.
+- `dist/` - built plugin output for direct OpenCode loading.
+- `skill/teamflow-dynamic-workflows/SKILL.md` - workflow-authoring skill.
+- `docs/design.md` - approved design.
+- `docs/implementation-plan.md` - implementation plan.
+- `opencode.example.json` - minimal consuming-project config example.
 
-## Technologie-Stack
+## Use In An OpenCode Project
 
-- React 18 mit TypeScript
-- Vite als Build-Tool
-- Tailwind CSS für Styling
-- shadcn/ui Komponenten
-- Supabase Backend (Auth, Database, Edge Functions)
-- Recharts für Datenvisualisierung
+Register the built plugin from the consuming project's `opencode.json`:
 
-## Installation
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": [
+    "./path/to/teamflow-dynamic-workflows/dist/index.js"
+  ]
+}
+```
+
+After changing plugin, skill, or config files, restart OpenCode.
+
+## Development
 
 ```bash
-# Dependencies installieren
 npm install
-
-# Development Server starten
-npm run dev
+npm run typecheck
+npm run build
+npm run test:run
 ```
 
-## Umgebungsvariablen
-
-Erstelle eine `.env` Datei mit:
-
-```
-VITE_SUPABASE_URL=your-supabase-url
-VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
-```
-
-## Lizenz
-
-Proprietär - Alle Rechte vorbehalten.
+Note: the current package has no test files yet, so `npm run test:run` exits with Vitest's "No test files found" status until tests are added.
