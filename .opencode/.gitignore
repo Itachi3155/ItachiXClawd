@@ -1,0 +1,9 @@
+/node_modules
+/package.json
+/package-lock.json
+/bun.lock
+/workflows
+/workflows/**
+plugins/*/node_modules
+plugins/*/coverage
+plugins/*/*.tsbuildinfo
