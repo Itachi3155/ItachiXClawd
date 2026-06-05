@@ -1,25 +1,44 @@
-# Teamflow Dynamic Workflows
+# Fline.Cloud - Sales Management Portal
 
-Project-local OpenCode plugin for bounded JSON-defined multi-agent workflows.
+Moderne Vertriebsmanagement-Lösung mit rollenbasierten Dashboards, Verkaufsstatistiken und Urlaubsverwaltung.
 
-## Contents
+## Features
 
-- `.opencode/plugins/teamflow-dynamic-workflows/` - TypeScript plugin package and built `dist` output.
-- `.opencode/skills/teamflow-dynamic-workflows/SKILL.md` - workflow-authoring skill.
-- `docs/superpowers/specs/2026-06-05-teamflow-dynamic-workflows-design.md` - approved design.
-- `docs/superpowers/plans/2026-06-05-teamflow-dynamic-workflows.md` - implementation plan.
+- **Rollenbasierte Dashboards**: HR, WMF, Teamleiter und Agent-Ansichten
+- **Zeiterfassung**: Start/Stop mit Pausenverwaltung
+- **Schichtplanung**: Wochenpläne und Vorlagen
+- **Urlaubsverwaltung**: Anträge und Genehmigungen
+- **Verkaufsstatistiken**: Echtzeit-Analytics und Rankings
+- **Forecast**: Personalbedarfsplanung
 
-## Use In An OpenCode Project
+## Technologie-Stack
 
-Register the built plugin from the consuming project's `opencode.json`:
+- React 18 mit TypeScript
+- Vite als Build-Tool
+- Tailwind CSS für Styling
+- shadcn/ui Komponenten
+- Supabase Backend (Auth, Database, Edge Functions)
+- Recharts für Datenvisualisierung
 
-```json
-{
-  "$schema": "https://opencode.ai/config.json",
-  "plugin": [
-    "./.opencode/plugins/teamflow-dynamic-workflows/dist/index.js"
-  ]
-}
+## Installation
+
+```bash
+# Dependencies installieren
+npm install
+
+# Development Server starten
+npm run dev
 ```
 
-After changing plugin, skill, or config files, restart OpenCode.
+## Umgebungsvariablen
+
+Erstelle eine `.env` Datei mit:
+
+```
+VITE_SUPABASE_URL=your-supabase-url
+VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
+```
+
+## Lizenz
+
+Proprietär - Alle Rechte vorbehalten.
